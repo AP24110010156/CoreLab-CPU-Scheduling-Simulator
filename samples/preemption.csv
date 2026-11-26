@@ -1,0 +1,7 @@
+Process ID,Arrival Time,Burst Time
+P1,0,11
+P2,2,6
+P3,4,3
+P4,5,1
+P5,8,4
+P6,12,2

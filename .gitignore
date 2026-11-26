@@ -1,0 +1,7 @@
+# Transient build and editor files; compiled classes may still be distributed in the ZIP
+backend/build-test/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

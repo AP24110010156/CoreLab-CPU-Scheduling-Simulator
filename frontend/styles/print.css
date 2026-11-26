@@ -1,0 +1,51 @@
+/* Print-only white CoreLab report. Existing screen interface is not modified. */
+@page { size: A4 portrait; margin: 13mm 14mm; }
+@media print {
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; text-shadow: none !important; }
+  html, body { background: white !important; color: #1d2b43 !important; width:auto!important; overflow:visible!important; font: 9pt/1.38 "Segoe UI",Arial,sans-serif !important; }
+  body > :not(#print-report) { display:none !important; }
+  #print-report { display:block !important; color:#21334a !important; width:100%; overflow:visible!important; }
+  .print-report * { box-sizing:border-box; }
+  .report-titleband { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-bottom:2px solid #647eb2; padding-bottom:12px; margin-bottom:12px; }
+  .report-brand { font-weight:800; color:#243b66; font-size:12pt; letter-spacing:-.3px; }
+  .report-brand span { font-size:8pt; color:#5f7396; letter-spacing:1.2px; }
+  .report-titleband h1 { margin:6px 0 3px; font-size:19pt; letter-spacing:-.3px; color:#142b50; }
+  .report-titleband p { margin:0; color:#5d7087; font-size:9pt; }
+  .report-generated { text-align:right; color:#64748b; font-size:8pt; min-width:145px; padding-top:3px; }
+  .report-generated strong { color:#1f3659; font-size:9pt; font-weight:600; }
+  .report-profile { display:flex; flex-wrap:wrap; gap:6px 17px; margin:5px 0 14px; padding:10px 12px; border:1px solid #d5deeb; background:#f5f8fc; color:#415573; border-radius:5px; }
+  .report-profile span { overflow-wrap:anywhere; }
+  .report-section { margin:12px 0 18px; }
+  .report-section h2 { font-size:12.5pt; margin:0 0 8px; color:#1d3763; padding-bottom:6px; border-bottom:1px solid #cfdae8; break-after:avoid; }
+  .report-section h2 span { color:#8c9fc0; font-size:9pt; margin-right:7px; }
+  .report-section-note { margin:0 0 8px; color:#566b86; font-size:8pt; }
+  .report-table { width:100%; border-collapse:collapse; color:#273a56; font-size:8pt; }
+  .report-table th { text-align:left; background:#e9eff6; color:#304567; padding:7px 8px; border-bottom:1px solid #b7c6d9; font-weight:700; white-space:nowrap; }
+  .report-table td { padding:5px 8px; border-bottom:1px solid #dce3ee; color:#223650; }
+  .report-table tbody tr:nth-child(even) td { background:#f7f9fc; }
+  .report-table td:not(:first-child), .report-table th:not(:first-child) { text-align:right; }
+  .report-table tr { break-inside:avoid; }
+  .report-gantt-card { border:1px solid #c7d4e4; border-radius:5px; padding:9px 11px; margin:8px 0 12px; break-inside:avoid; }
+  .report-gantt-heading { display:flex; justify-content:space-between; align-items:center; color:#22395d; margin-bottom:7px; font-size:9pt; }
+  .report-gantt-heading span { font-size:8pt; color:#5b6c82; }
+  .report-gantt-window + .report-gantt-window { border-top:1px dashed #d2dce8; padding-top:6px; margin-top:7px; }
+  .report-window-label { font-size:8pt; color:#6b7d96; margin-bottom:4px; }
+  .report-gantt-svg { display:block; width:100%; height:auto; overflow:visible; }
+  .report-gantt-transcript { font-size:7.5pt; margin:0; color:#50617c; display:flex; flex-wrap:wrap; gap:3px 9px; }
+  .report-gantt-transcript span { display:inline-block; white-space:nowrap; }
+  .report-detail-group { break-inside:avoid; margin:0 0 13px; }
+  .report-detail-group h3 { font-size:10pt; margin:0 0 5px; color:#293d62; }
+  .report-details .report-table { font-size:7.2pt; }
+  .report-details .report-table th { white-space:normal; line-height:1.2; padding:6px 4px; }
+  .report-details .report-table td { padding:4px 4px; }
+  .report-bars { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .report-bar-panel { break-inside:avoid; padding:10px; border:1px solid #d5dfec; border-radius:5px; }
+  .report-bar-panel h3 { font-size:9pt; color:#263f68; margin:0 0 10px; }
+  .report-bar-row { display:grid; grid-template-columns:39px minmax(0,1fr) 64px; gap:6px; align-items:center; margin:6px 0; font-size:7.5pt; }
+  .report-bar-track { height:9px; background:#edf1f6; border-radius:3px; overflow:hidden; }
+  .report-bar-fill { height:100%; border-radius:3px; }
+  .report-bar-row span { text-align:right; white-space:nowrap; }
+  .report-aasjf { break-inside:avoid; }
+  .report-aasjf p { margin:0; color:#495c77; }
+  .report-footnote { border-top:1px solid #cbd6e5; margin-top:12px; padding-top:7px; font-size:7pt; color:#8290a2; }
+}

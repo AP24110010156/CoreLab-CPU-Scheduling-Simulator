@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>CoreLab — Scheduling Studio</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/print.css" media="print" />
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 34 34" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CoreLab logo">
+          <!-- CPU Execution bars -->
+          <rect x="3" y="7" width="16" height="4" rx="2" fill="#8096D8"/>
+          <rect x="7" y="14" width="20" height="4" rx="2" fill="#9988C9"/>
+          <rect x="3" y="21" width="13" height="4" rx="2" fill="#8096D8" opacity="0.75"/>
+          <!-- Timeline / clock reference -->
+          <line x1="3" y1="28" x2="29" y2="28" stroke="#2B384E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="3" y1="26" x2="3" y2="30" stroke="#8096D8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="26" x2="13" y2="30" stroke="#2B384E" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="21" y1="26" x2="21" y2="30" stroke="#2B384E" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="29" y1="26" x2="29" y2="30" stroke="#9988C9" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Subtle clock accent -->
+          <circle cx="26" cy="9" r="3.2" stroke="#9988C9" stroke-width="1.2" fill="none"/>
+          <line x1="26" y1="9" x2="26" y2="7.5" stroke="#9988C9" stroke-width="1" stroke-linecap="round"/>
+          <line x1="26" y1="9" x2="27.5" y2="9" stroke="#9988C9" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <strong class="brand-title">CoreLab</strong>
+          <small class="brand-subtitle">SCHEDULING STUDIO</small>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="profile-btn" class="profile-btn" title="Open profile" aria-label="Open student profile">
+        <span id="profile-avatar" class="profile-avatar-placeholder" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── PROFILE DIALOG (SESSION MEMORY ONLY) ─── -->
+  <div id="profile-overlay" class="dialog-overlay" hidden>
+    <div class="dialog profile-dialog" role="dialog" aria-labelledby="dialog-heading">
+      <div class="dialog-header">
+        <h3 id="dialog-heading">Student Profile</h3>
+        <button id="profile-close" class="dialog-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="profile-pic-container">
+          <div id="profile-pic-preview" class="profile-pic-preview" title="Upload photo">
+            <span id="profile-pic-placeholder" class="profile-pic-placeholder">Upload</span>
+            <img id="profile-pic-img" class="profile-pic-img" alt="Profile preview" hidden />
+          </div>
+          <input id="profile-pic-input" type="file" accept="image/*" hidden />
+          <button id="profile-pic-choose" type="button" class="button subtle small">Choose Photo</button>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="profile-name">Full Name</label>
+          <input id="profile-name" class="field-input" type="text" placeholder="Enter your full name" maxlength="80" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="profile-email">Email Address <span class="optional">(optional)</span></label>
+          <input id="profile-email" class="field-input" type="email" placeholder="student@example.edu" maxlength="120" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="profile-roll">Roll Number <span class="optional">(optional)</span></label>
+          <input id="profile-roll" class="field-input" type="text" placeholder="e.g. 21CS104" maxlength="30" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="profile-college">College / Department <span class="optional">(optional)</span></label>
+          <input id="profile-college" class="field-input" type="text" placeholder="e.g. Dept of Computer Science" maxlength="120" autocomplete="off" />
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button id="profile-cancel" type="button" class="button outline small">Cancel</button>
+        <button id="profile-save" type="button" class="button primary small">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="main-container">
+    <!-- Intro heading -->
+    <section class="intro-section">
+      <h1 class="main-heading">Uniprocessor Simulation</h1>
+      <p class="main-subtitle">Four scheduling algorithms. One CPU. Compare execution, response behavior and waiting time.</p>
+    </section>
+
+    <!-- Four summary cards -->
+    <section class="summary-cards" aria-label="System summary">
+      <div class="summary-card">
+        <span class="card-label">Active Processes</span>
+        <strong id="card-process-count" class="card-value">05</strong>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">Total Burst Time (ms)</span>
+        <strong id="card-total-burst" class="card-value">28 <i>ms</i></strong>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">Algorithms</span>
+        <strong class="card-value">04</strong>
+      </div>
+      <div class="summary-card">
+        <span class="card-label">CPU Cores</span>
+        <strong class="card-value">01</strong>
+      </div>
+    </section>
+
+    <!-- Two-column Upper Section: Left = Workload, Right = Samples (State A) or Gantt (State B) -->
+    <section class="upper-grid" id="upper-grid">
+      <!-- LEFT COLUMN: Process Workload (~50%) -->
+      <div class="panel workload-panel" id="panel-workload">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-indicator indicator-blue"></span>
+            <h2 class="panel-title">Process Workload</h2>
+            <span id="row-count-badge" class="badge-count">5 processes</span>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-add-row" type="button" class="button subtle small">+ Add Row</button>
+            <button id="btn-random-row" type="button" class="button subtle small">⚄ Random</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table workload-table" id="workload-table">
+            <thead>
+              <tr>
+                <th>Process ID</th>
+                <th>Arrival Time (ms)</th>
+                <th>Burst Time (ms)</th>
+                <th class="action-header">Action</th>
+              </tr>
+            </thead>
+            <tbody id="workload-tbody">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <span class="footer-note">All values in simulated milliseconds. Burst &ge; 1 ms.</span>
+          <button id="btn-clear-table" type="button" class="text-link danger">Clear Table</button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Container holding Sample Workloads (State A) and Gantt Charts (State B) -->
+      <div class="right-slot" id="right-slot">
+        <!-- Sample Workloads Panel (State A) -->
+        <div class="panel samples-panel" id="panel-samples">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator indicator-purple"></span>
+              <h2 class="panel-title">Sample Workloads</h2>
+            </div>
+          </div>
+
+          <div class="samples-body">
+            <label class="field-label" for="select-preset">Select Workload Preset</label>
+            <select id="select-preset" class="field-select"></select>
+
+            <p id="preset-description-text" class="preset-description">
+              Select an example workload to explore algorithmic behavior.
+            </p>
+
+            <button id="btn-load-sample" type="button" class="button outline block">
+              Load Sample <span>&swarr;</span>
+            </button>
+
+            <div class="panel-separator"></div>
+
+            <label class="field-label">Import External Data</label>
+            <input id="input-file" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+            <button id="btn-import-file" type="button" class="button upload block">
+              <span>Import Excel / CSV</span>
+              <span>&uarr;</span>
+            </button>
+
+            <button id="btn-download-csv-template" type="button" class="text-link">
+              Download CSV template &darr;
+            </button>
+
+            <p class="import-hint">
+              Required columns: <code>Process ID</code>, <code>Arrival Time</code>, <code>Burst Time</code>. Max 100 processes.
+            </p>
+          </div>
+        </div>
+
+        <!-- Four Gantt Charts (State B) -->
+        <div class="panel gantt-container-panel" id="panel-gantt" hidden>
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator indicator-purple"></span>
+              <h2 class="panel-title">Gantt Timelines</h2>
+            </div>
+            <span class="badge-tag">Linear ms Scale</span>
+          </div>
+          <div class="gantt-stack" id="gantt-stack">
+            <!-- 4 Gantt cards injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Run Simulation Button (Only in State A) -->
+    <div class="run-section" id="section-run">
+      <button id="btn-run-simulation" type="button" class="button primary run-button">
+        ▶ Run Simulation
+      </button>
+    </div>
+
+    <!-- ─── STATE B: LOWER RESULTS SECTION ─── -->
+    <section class="results-section" id="section-results" hidden>
+      <!-- 1. Performance Comparison -->
+      <div class="results-card-block" id="block-performance">
+        <div class="block-header">
+          <span class="block-kicker">EVALUATION METRICS</span>
+          <h2 class="block-title">Performance Comparison</h2>
+          <p class="block-sub">Comprehensive multi-policy benchmark. Lower waiting, turnaround and response times indicate superior performance.</p>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-container">
+            <table class="data-table comparison-table" id="table-comparison">
+              <!-- Dynamically populated comparison rows -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Per-Process Calculations -->
+      <div class="results-card-block" id="block-calculations">
+        <div class="block-header-split">
+          <div>
+            <span class="block-kicker">STEP-BY-STEP AUDIT</span>
+            <h2 class="block-title">Per-Process Calculations</h2>
+            <p class="block-sub">Turnaround = Completion &minus; Arrival. Waiting = Turnaround &minus; Burst. Response = First Start &minus; Arrival.</p>
+          </div>
+          <div class="algorithm-nav-tabs" id="detail-algo-tabs">
+            <button type="button" class="algo-tab active" data-algo="SJF">SJF</button>
+            <button type="button" class="algo-tab" data-algo="SRTF">SRTF</button>
+            <button type="button" class="algo-tab" data-algo="HRRN">HRRN</button>
+            <button type="button" class="algo-tab" data-algo="AASJF">AASJF</button>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-container">
+            <table class="data-table calculations-table" id="table-calculations">
+              <!-- Dynamically populated process detail rows -->
+            </table>
+          </div>
+          <div class="table-footnote">
+            <strong>Dispatch Ratio:</strong> Defined as 1 + (Response Time &divide; Burst Time). For HRRN, this reflects the exact selection ratio computed at the dispatch decision. For SRTF, it is provided for informational comparison.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Average Waiting and Turnaround Graphs -->
+      <div class="results-card-block" id="block-graphs">
+        <div class="graphs-grid">
+          <div class="panel graph-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-indicator indicator-blue"></span>
+                <h3 class="panel-subheading">Average Waiting Time</h3>
+              </div>
+              <span class="badge-tag">Lower is better</span>
+            </div>
+            <div class="bar-chart-container" id="chart-avg-waiting">
+              <!-- Bars injected dynamically -->
+            </div>
+          </div>
+
+          <div class="panel graph-card">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-indicator indicator-purple"></span>
+                <h3 class="panel-subheading">Average Turnaround Time</h3>
+              </div>
+              <span class="badge-tag">Lower is better</span>
+            </div>
+            <div class="bar-chart-container" id="chart-avg-turnaround">
+              <!-- Bars injected dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. AASJF Explanation Card -->
+      <div class="results-card-block" id="block-aasjf-note">
+        <div class="panel aasjf-info-card">
+          <div class="aasjf-badge">PROPOSED ALGORITHM</div>
+          <h3 class="aasjf-title">Proposed Algorithm — AASJF</h3>
+          <p class="aasjf-desc">
+            Aging-Aware Shortest Job First combines preference for shorter CPU bursts with an increasing priority for waiting processes.
+          </p>
+          <div class="formula-box">
+            <code>P(i,t) = 1/B(i) + &alpha; &times; W(i,t)/B(i)</code>
+          </div>
+          <p class="aasjf-notes">
+            The implemented wait safeguard gives overdue processes consideration at scheduling boundaries. Its performance must be compared experimentally with SJF, SRTF and HRRN.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. Final Action Buttons -->
+      <div class="final-actions-row">
+        <button id="btn-new-simulation" type="button" class="button outline large">
+          ↺ New Simulation
+        </button>
+        <div class="download-dropdown-wrapper">
+          <button id="btn-download-report-toggle" type="button" class="button primary large">
+            ↓ Download Report
+          </button>
+          <div id="download-dropdown-menu" class="download-menu" hidden>
+            <button id="btn-export-pdf" type="button" class="menu-item">
+              Download PDF Report
+            </button>
+            <button id="btn-export-csv" type="button" class="menu-item">
+              Export CSV Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification banner -->
+  <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+  <!-- Generated on demand: only visible in the browser print/PDF preview. -->
+  <section id="print-report" class="print-report" aria-label="Printable scheduling report"></section>
+</body>
+</html>
